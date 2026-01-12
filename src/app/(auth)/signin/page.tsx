@@ -19,16 +19,19 @@ export default function SignInPage() {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   */
-  const { mutate, isPending, data } = useLogin();
-  const { error } = useAuthFormStore();
+  const { mutate, isPending, data } = useLogin(); // the mutation function
+  const { error, setError } = useAuthFormStore();
   console.log("error:", error);
 
+  // This is the form hook from RHF
   const form = useForm<LoginInput>({
-    resolver: zodResolver(LoginSchema),
+    resolver: zodResolver(LoginSchema), // this is the solve from zod_schemas file and it important to avoid injections
     defaultValues: { email: "", password: "" },
   });
 
+  //The supmit function
   const onSubmit = (values: LoginInput) => {
+    setError(""); // Clearing the errors it the store so we can update to a new one and if ther is ntn there would be no error
     mutate(values);
   };
 

@@ -168,6 +168,7 @@ export async function loginAction(data: LoginInput): Promise<ActionResponse> {
 
     //issue access token and refresh token cuz now we are sure the account is set up
     if (access_token && refreshToken) {
+      console.log("added accessToken");
       await createSession(access_token, refreshToken);
     }
     //TODO adjuse this cuz to resp.data.data.user send only the user opject doin tg this

@@ -68,8 +68,9 @@ export function useSendEmail() {
   });
 }
 
+// This is for the activate account page
 export function useVerifyEmail() {
-  const { setError } = useAuthFormStore();
+  const { setError } = useAuthFormStore(); // so we can set error
   return useMutation({
     mutationFn: (token: string) => verifyEmailAction(token),
     onSuccess: (result) => {
@@ -85,6 +86,7 @@ export function useVerifyEmail() {
     },
   });
 }
+
 export function useLogin() {
   const { setError } = useAuthFormStore();
   const router = useRouter();
@@ -107,21 +109,22 @@ export function useLogin() {
           console.log(result.data?.user);
           //Checking if user opject is present
           if (result.data?.user) {
-            //Backend send use data so so we can pull the use email from there so wen user wants to resend verification code
-            queryClient.setQueryData(["current-user"], result.data?.user);
+            //Backend send user data so we can pull the user email from there so wen user wants to resend verification code
+            queryClient.setQueryData(["current-user"], result.data?.user); //Caching the user data
             console.log("caching user");
           }
           router.push(result.data?.redirect_url || "/verify-email");
           console.log("redirecting");
 
           // router.refresh();
-          setError("Login successful but email not verified'");
+          //   setError("Login successful but email not verified'");
 
           return;
         }
+        ////  router.push("/dashboard");
         queryClient.setQueryData(["current-user"], result.data);
         //  router.push("/verify-email"); // If auto-login is enabled
-        //router.refresh();
+        router.refresh();
       } else {
         setError(result.message || "Login failed");
       }

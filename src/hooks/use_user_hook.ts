@@ -34,7 +34,7 @@ export function useUser() {
     queryKey: ["current-user"],
     queryFn: async () => {
       // Using proxy route
-      const { data } = await apiClient.get("/auth/me");
+      const { data } = await apiClient.get("/auth/profile");
 
       console.log(data);
       return data;

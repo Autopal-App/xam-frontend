@@ -1,3 +1,5 @@
+//Named this proxy.ts instead of middleware.ts because new nextjs version deprecated middleware.ts  so un name middleware.ts as proxy.ts
+
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { decrypt } from "./server/utils/session";

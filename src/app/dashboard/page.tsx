@@ -1,13 +1,30 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { FileText, CheckCircle2, Calendar, ChevronDown, Users } from "lucide-react";
+import {
+  FileText,
+  CheckCircle2,
+  Calendar,
+  ChevronDown,
+  Users,
+} from "lucide-react";
+import { useDashboard } from "@/src/hooks/dashboard/use_dashbaord_hook";
+import { useUser } from "@/src/hooks/use_user_hook";
 
 export default function DashboardPage() {
   const months = [
-    "January", "February", "March", "April",
-    "May", "June", "July", "August",
-    "September", "October", "November", "December"
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ];
 
   const [selectedMonth, setSelectedMonth] = useState("November");
@@ -15,9 +32,17 @@ export default function DashboardPage() {
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  const { data: dashboardData, isLoading, error } = useDashboard();
+  // const { data: userData } = useUser();
+  console.log("data", dashboardData);
+  //console.log("user", userData);
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setMonthDropdownOpen(false);
       }
     };
@@ -76,7 +101,9 @@ export default function DashboardPage() {
           {/* Exam Progress Tracker */}
           <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
             <div className="flex items-center justify-between mb-8">
-              <h3 className="text-xl font-semibold text-gray-900">Exam Progress Tracker</h3>
+              <h3 className="text-xl font-semibold text-gray-900">
+                Exam Progress Tracker
+              </h3>
 
               {/* Month Dropdown */}
               <div className="relative" ref={dropdownRef}>
@@ -86,7 +113,9 @@ export default function DashboardPage() {
                 >
                   <Calendar className="w-4 h-4" />
                   {selectedMonth}
-                  <ChevronDown className={`w-4 h-4 transition-transform ${monthDropdownOpen ? "rotate-180" : ""}`} />
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform ${monthDropdownOpen ? "rotate-180" : ""}`}
+                  />
                 </button>
 
                 {monthDropdownOpen && (
@@ -99,7 +128,9 @@ export default function DashboardPage() {
                           setMonthDropdownOpen(false);
                         }}
                         className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-100 ${
-                          selectedMonth === month ? "bg-purple-50 text-purple-700 font-medium" : "text-gray-700"
+                          selectedMonth === month
+                            ? "bg-purple-50 text-purple-700 font-medium"
+                            : "text-gray-700"
                         }`}
                       >
                         {month}
@@ -114,7 +145,14 @@ export default function DashboardPage() {
             <div className="relative w-64 h-64 mx-auto">
               <svg viewBox="0 0 200 200" className="transform -rotate-90">
                 {/* Background */}
-                <circle cx="100" cy="100" r="80" fill="none" stroke="#E5E7EB" strokeWidth="36" />
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="80"
+                  fill="none"
+                  stroke="#E5E7EB"
+                  strokeWidth="36"
+                />
                 {/* In Progress - Purple */}
                 <circle
                   cx="100"
@@ -150,22 +188,30 @@ export default function DashboardPage() {
             <div className="flex justify-center gap-8 mt-8">
               <div className="flex items-center gap-2">
                 <div className="w-4 h-4 rounded-full bg-gray-300" />
-                <span className="text-sm text-gray-600">Completed <strong></strong></span>
+                <span className="text-sm text-gray-600">
+                  Completed <strong></strong>
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-4 h-4 rounded-full bg-purple-400" />
-                <span className="text-sm text-gray-600">In Progress <strong></strong></span>
+                <span className="text-sm text-gray-600">
+                  In Progress <strong></strong>
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-4 h-4 rounded-full bg-gray-800" />
-                <span className="text-sm text-gray-600">Not Started <strong></strong></span>
+                <span className="text-sm text-gray-600">
+                  Not Started <strong></strong>
+                </span>
               </div>
             </div>
           </div>
 
           {/* Recent Activity */}
           <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-            <h3 className="text-xl font-semibold text-gray-900 mb-6">Recent Activity</h3>
+            <h3 className="text-xl font-semibold text-gray-900 mb-6">
+              Recent Activity
+            </h3>
             <div className="space-y-6">
               {[
                 { text: "New Sub Account created", time: "53s ago" },

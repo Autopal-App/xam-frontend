@@ -7,13 +7,15 @@ import { CheckCircle2, XCircle, AlertTriangle, Loader2 } from "lucide-react";
 import Link from "next/link";
 
 function ActivateAccountContent() {
-  const { mutate, data, isPending } = useVerifyEmail();
+  const { mutate, data, isPending } = useVerifyEmail(); //This is the hook to verify emails
   console.log("data", data);
+  // Using this cuz the like actication linked sent to user email is goin to be 'https://our-app/activate-account?token=123'
+  // so we extract the token to verify
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
   console.log("token", token);
 
-  // Fix for React Strict Mode (Double Firing)
+  // Fix for React Strict Mode double Firing
   const hasRun = useRef(false); // This is important cuz of the use strict in th main.tsx
 
   useEffect(() => {
@@ -27,6 +29,8 @@ function ActivateAccountContent() {
   let StatusIcon = AlertTriangle;
   let colorClass = "text-gray-800";
 
+  //Ispending is part of the return keys in react query
+  // and this is jus use for Determine what icon to show wen data is loading
   if (isPending) {
     StatusIcon = Loader2; // Spinner
     colorClass = "text-blue-600 animate-spin";
@@ -42,8 +46,8 @@ function ActivateAccountContent() {
   const title = isPending
     ? "Activating..."
     : data?.success
-    ? "Account Activated"
-    : "Activation Failed";
+      ? "Account Activated"
+      : "Activation Failed";
 
   const message = isPending
     ? "Please wait while we verify your account."
@@ -67,7 +71,7 @@ function ActivateAccountContent() {
         <div>
           {data?.success ? (
             <Link
-              href="/login"
+              href="/signin"
               className="flex w-full items-center justify-center rounded-lg bg-black px-6 py-4 text-base font-semibold text-white hover:bg-gray-800 transition-all focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
             >
               Proceed to Login
@@ -75,7 +79,7 @@ function ActivateAccountContent() {
           ) : (
             <div className="space-y-4">
               <Link
-                href="/login"
+                href="/signin"
                 className="block w-full rounded-lg border-2 border-black px-6 py-4 text-base font-semibold text-black hover:bg-gray-50 transition-all"
               >
                 Back to Login

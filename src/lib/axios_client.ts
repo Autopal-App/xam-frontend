@@ -24,16 +24,16 @@ apiClient.interceptors.response.use(
       originalRequest._retry = true;
 
       try {
-        // 1. Call our Next.js Route Handler to refresh the session
+        //  Call the Next.js Route Handler to refresh the session
         await axios.post("/api/auth/refresh");
 
-        // 2. Retry the original request
+        //  Retry the original request
         // The browser has the new cookie now, so this request will pass
         return apiClient(originalRequest);
       } catch (refreshError) {
         // 3. If refresh fails, the session is dead. Log them out.
         console.error("Session expired:", refreshError);
-        window.location.href = "/sign-in";
+        window.location.href = "/signin";
         return Promise.reject(refreshError);
       }
     }
